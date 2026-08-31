@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Step — Personal Navigation System</title>
+<meta name="theme-color" content="#EDEAE3" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="shell">
+
+  <a class="back" href="index.html">← Dashboard</a>
+
+  <div id="notFound" hidden class="empty">
+    <h1 style="font-size:22px;">No current step</h1>
+    <p>There's nothing active to show right now.</p>
+    <a class="btn btn--primary" href="index.html" style="width:auto; padding:12px 22px;">Back to dashboard</a>
+  </div>
+
+  <div id="content" hidden>
+    <div class="label" id="stepEyebrow"></div>
+    <h1 id="title" style="font-size: 26px; margin-bottom: 6px;"></h1>
+    <p class="muted small" id="startedAt" style="margin-bottom: 24px;"></p>
+
+    <div class="stack">
+      <div>
+        <div class="label">Objective</div>
+        <p id="objective" class="soft"></p>
+      </div>
+      <div id="whyBlock">
+        <div class="label">Why</div>
+        <p id="why" class="soft"></p>
+      </div>
+      <div id="hypothesisBlock">
+        <div class="label">Hypothesis</div>
+        <p id="hypothesis" class="soft"></p>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div id="actionsBlock">
+      <div class="label" style="margin-bottom: 12px;">Actions</div>
+      <div class="checklist" id="actionsChecklist"></div>
+    </div>
+
+    <hr class="divider" />
+
+    <div id="criteriaBlock">
+      <div class="label" style="margin-bottom: 12px;">Success criteria</div>
+      <div class="checklist" id="criteriaChecklist"></div>
+    </div>
+
+    <hr class="divider" />
+
+    <button class="btn btn--primary" id="completeBtn">Complete step</button>
+    <p class="small muted mt-24" style="text-align:center;">Completing a step takes you to a review — nothing moves forward without one.</p>
+  </div>
+
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/step.js"></script>
+</body>
+</html>

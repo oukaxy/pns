@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Review — Personal Navigation System</title>
+<meta name="theme-color" content="#EDEAE3" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="shell">
+
+  <a class="back" id="backLink" href="step.html">← Step</a>
+
+  <div id="notFound" hidden class="empty">
+    <h1 style="font-size:22px;">Nothing to review</h1>
+    <p>This step couldn't be found.</p>
+    <a class="btn btn--primary" href="index.html" style="width:auto; padding:12px 22px;">Back to dashboard</a>
+  </div>
+
+  <div id="content" hidden>
+    <div class="label">Reviewing</div>
+    <h1 id="stepTitle" style="font-size: 24px; margin-bottom: 24px;"></h1>
+
+    <div class="field">
+      <label for="whatHappened">What happened?</label>
+      <textarea id="whatHappened" placeholder="What actually took place — no spin."></textarea>
+    </div>
+    <div class="field">
+      <label for="whatWorked">What worked?</label>
+      <textarea id="whatWorked"></textarea>
+    </div>
+    <div class="field">
+      <label for="whatFailed">What failed?</label>
+      <textarea id="whatFailed"></textarea>
+    </div>
+    <div class="field">
+      <label for="whatLearned">What did you learn?</label>
+      <textarea id="whatLearned" placeholder="The insight — this is the part that actually carries forward."></textarea>
+    </div>
+    <div class="field">
+      <label for="whatChanged">What's different now?</label>
+      <textarea id="whatChanged"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Decision</label>
+      <div class="decisions" id="decisions">
+        <button type="button" class="decision-pill" data-value="continue">
+          <div class="decision-pill__title">Continue</div>
+          <div class="decision-pill__sub">Same course, no change</div>
+        </button>
+        <button type="button" class="decision-pill" data-value="double_down">
+          <div class="decision-pill__title">Double down</div>
+          <div class="decision-pill__sub">This is working — go further</div>
+        </button>
+        <button type="button" class="decision-pill" data-value="pivot">
+          <div class="decision-pill__title">Pivot</div>
+          <div class="decision-pill__sub">Change direction</div>
+        </button>
+        <button type="button" class="decision-pill" data-value="pause">
+          <div class="decision-pill__title">Pause</div>
+          <div class="decision-pill__sub">Not now — not never</div>
+        </button>
+        <button type="button" class="decision-pill" data-value="abandon" style="grid-column: 1 / -1;">
+          <div class="decision-pill__title">Abandon</div>
+          <div class="decision-pill__sub">This path is closed. That's information, not failure.</div>
+        </button>
+      </div>
+    </div>
+
+    <button class="btn btn--primary mt-24" id="submitBtn" disabled>Save review</button>
+  </div>
+
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/review.js"></script>
+</body>
+</html>

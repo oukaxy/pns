@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Personal Navigation System</title>
+<meta name="theme-color" content="#EDEAE3" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="shell">
+
+  <div class="topbar">
+    <div class="topbar__star" id="topbarStar">Personal Navigation System</div>
+    <div class="topbar__links">
+      <a href="journey.html">Journey</a>
+      <a href="settings.html">Settings</a>
+    </div>
+  </div>
+
+  <!-- Empty state: no North Star / current state / step set yet -->
+  <div id="emptyState" class="empty" hidden>
+    <h1>You don't need to see the<br />whole staircase.</h1>
+    <p>Only where you are, where you're going, and what step to take next. Let's set that up.</p>
+    <a class="btn btn--primary" href="onboarding.html" style="width:auto; padding:12px 22px;">Begin</a>
+  </div>
+
+  <!-- Main dashboard -->
+  <div id="dashboard" hidden>
+
+    <div class="ladder-wrap">
+      <svg id="ladderSvg" aria-label="Your path toward your North Star"></svg>
+    </div>
+
+    <div class="card" id="currentStepCard">
+      <div class="label">Current step</div>
+      <h2 id="stepTitle" style="font-size: 21px; margin-bottom: 8px;"></h2>
+      <p class="soft small" id="stepObjective" style="margin-bottom: 14px;"></p>
+      <div class="label" style="margin-bottom: 6px;">Progress</div>
+      <div class="progress"><div class="progress__fill" id="progressFill"></div></div>
+      <div class="small muted" id="progressLabel" style="margin-top: 6px;"></div>
+      <a class="btn btn--quiet mt-24" id="viewStepBtn" href="step.html" style="width:auto; display:inline-flex; margin-top: 18px;">View step</a>
+    </div>
+
+    <div class="card">
+      <div class="label">Next action</div>
+      <p id="nextActionText" style="font-size: 15px; margin-bottom: 16px; line-height: 1.5;"></p>
+      <a class="btn btn--primary" id="doThisBtn" href="step.html">Do this</a>
+    </div>
+
+    <div class="card">
+      <div class="label">Current state</div>
+      <dl id="stateList" style="margin:0; display:flex; flex-direction:column; gap:8px;"></dl>
+      <a href="settings.html" class="small muted mt-24" style="display:inline-block; margin-top:14px;">Update current state →</a>
+    </div>
+
+  </div>
+
+  <!-- Previous step reviewed, but no current step chosen yet -->
+  <div id="awaitingNext" class="empty" hidden>
+    <h1 style="font-size:22px;">The path is open.</h1>
+    <p>Your last step is reviewed. Based on what you learned, decide what the next step should be.</p>
+    <a class="btn btn--primary" href="next-step.html" style="width:auto; padding:12px 22px;">Define next step</a>
+  </div>
+
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/ladder.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

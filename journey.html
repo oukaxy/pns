@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Journey — Personal Navigation System</title>
+<meta name="theme-color" content="#EDEAE3" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--line);
+  }
+  .tl-item { position: relative; padding-bottom: 26px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-marker {
+    position: absolute;
+    left: -26px; top: 2px;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--path-dim);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tl-item.done .tl-marker { border-color: var(--path); background: var(--path); }
+  .tl-item.current .tl-marker { border-color: var(--signal); background: var(--signal); }
+  .tl-item.paused .tl-marker { border-color: var(--muted); background: var(--bg); }
+  .tl-item.abandoned .tl-marker { border-color: var(--caution); background: var(--bg); }
+  .tl-title { font-family: var(--serif); font-size: 16px; margin-bottom: 2px; }
+  .tl-meta { font-size: 12px; color: var(--muted); }
+  .tl-item a.tl-link { display: block; }
+  .tl-future { color: var(--muted); font-size: 14px; font-style: italic; }
+  .tl-goal { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 17px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <a class="back" href="index.html">← Dashboard</a>
+
+  <h1 style="font-size: 24px; margin-bottom: 4px;">Your journey</h1>
+  <p class="soft small" style="margin-bottom: 28px;">What actually happened — not a forecast.</p>
+
+  <div id="emptyJourney" hidden class="empty">
+    <p>Nothing recorded yet.</p>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/journey.js"></script>
+</body>
+</html>

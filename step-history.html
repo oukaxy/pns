@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Step history — Personal Navigation System</title>
+<meta name="theme-color" content="#EDEAE3" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="shell">
+
+  <a class="back" href="journey.html">← Journey</a>
+
+  <div id="notFound" hidden class="empty">
+    <p>Step not found.</p>
+  </div>
+
+  <div id="content" hidden>
+    <div class="label" id="statusLabel"></div>
+    <h1 id="title" style="font-size: 24px; margin-bottom: 6px;"></h1>
+    <p class="muted small" id="dates" style="margin-bottom: 24px;"></p>
+
+    <div class="stack">
+      <div id="objectiveBlock">
+        <div class="label">Objective</div>
+        <p id="objective" class="soft"></p>
+      </div>
+      <div id="whyBlock">
+        <div class="label">Why</div>
+        <p id="why" class="soft"></p>
+      </div>
+    </div>
+
+    <div id="reviewSection" hidden>
+      <hr class="divider" />
+      <div class="label" style="margin-bottom: 14px;">Review</div>
+      <div class="stack" id="reviewFields"></div>
+
+      <div class="mt-24">
+        <div class="label">Decision</div>
+        <p id="decision" style="font-family: var(--serif); font-size: 17px;"></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/step-history.js"></script>
+</body>
+</html>

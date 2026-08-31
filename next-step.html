@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Next step — Personal Navigation System</title>
+<meta name="theme-color" content="#EDEAE3" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="shell">
+
+  <a class="back" href="journey.html">← Journey</a>
+
+  <div class="label" style="margin-bottom: 6px;">Next step</div>
+  <h1 style="font-size: 24px; margin-bottom: 6px;">What's the next honest step?</h1>
+  <p class="soft small" style="margin-bottom: 20px;">Based on what you just learned — not on a plan made before you knew any of it.</p>
+
+  <div id="lastReviewCard" class="card" hidden style="margin-bottom: 20px;">
+    <div class="label">From your last review</div>
+    <p class="small soft" id="lastReviewText"></p>
+  </div>
+
+  <div class="field">
+    <label for="title">Title</label>
+    <input type="text" id="title" placeholder="e.g. Find Product-Market Fit for Narehat" />
+  </div>
+  <div class="field">
+    <label for="objective">Objective</label>
+    <textarea id="objective" placeholder="What are you trying to achieve?"></textarea>
+  </div>
+  <div class="field">
+    <label for="why">Why</label>
+    <textarea id="why" placeholder="Why does this matter right now?"></textarea>
+  </div>
+  <div class="field">
+    <label for="hypothesis">Hypothesis (optional)</label>
+    <textarea id="hypothesis" placeholder="What do you believe to be true?"></textarea>
+  </div>
+  <div class="field">
+    <label>Actions (optional)</label>
+    <div class="field-list" id="actionsList"></div>
+    <button class="field-list-add" id="addActionBtn" type="button">+ Add action</button>
+  </div>
+  <div class="field">
+    <label>Success criteria</label>
+    <div class="field-list" id="criteriaList"></div>
+    <button class="field-list-add" id="addCriteriaBtn" type="button">+ Add success criterion</button>
+  </div>
+
+  <button class="btn btn--primary mt-24" id="createBtn">Create next step</button>
+
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/next-step.js"></script>
+</body>
+</html>

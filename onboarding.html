@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Begin — Personal Navigation System</title>
+<meta name="theme-color" content="#EDEAE3" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="shell">
+
+  <div class="label" id="stepIndicator" style="margin-bottom: 20px;">Step 1 of 3</div>
+
+  <!-- Part 1: North Star -->
+  <section id="partGoal">
+    <h1 style="font-size: 24px; margin-bottom: 8px;">What's your North Star?</h1>
+    <p class="soft small" style="margin-bottom: 24px;">A direction, not a plan. It should stay roughly stable even as the steps toward it change.</p>
+
+    <div class="field">
+      <label for="goalTitle">Title</label>
+      <input type="text" id="goalTitle" placeholder="Financial Freedom" />
+    </div>
+    <div class="field">
+      <label for="goalDefinition">What does this mean for you?</label>
+      <textarea id="goalDefinition" placeholder="Having the freedom to choose whether to work, because my needs are covered by assets and income that don't depend entirely on active work."></textarea>
+    </div>
+
+    <button class="btn btn--primary" id="toStateBtn">Continue</button>
+  </section>
+
+  <!-- Part 2: Current State -->
+  <section id="partState" hidden>
+    <h1 style="font-size: 24px; margin-bottom: 8px;">Where are you right now?</h1>
+    <p class="soft small" style="margin-bottom: 24px;">A snapshot, not a permanent record. You'll update this as things change.</p>
+
+    <div class="field">
+      <label for="focus">Current focus</label>
+      <input type="text" id="focus" placeholder="Building income-generating businesses" />
+    </div>
+    <div class="field">
+      <label for="projects">Active projects (comma-separated)</label>
+      <input type="text" id="projects" placeholder="Narehat, Hesych" />
+    </div>
+    <div class="field">
+      <label for="income">Monthly income (optional)</label>
+      <input type="number" id="income" placeholder="0" />
+    </div>
+    <div class="field">
+      <label for="savings">Savings (optional)</label>
+      <input type="number" id="savings" placeholder="0" />
+    </div>
+    <div class="field">
+      <label for="stateNotes">Notes (optional)</label>
+      <textarea id="stateNotes" placeholder="Anything else worth remembering about where things stand."></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn--quiet" id="toGoalBtn">Back</button>
+      <button class="btn btn--primary" id="toStepBtn">Continue</button>
+    </div>
+  </section>
+
+  <!-- Part 3: First step -->
+  <section id="partStep" hidden>
+    <h1 style="font-size: 24px; margin-bottom: 8px;">What's your first step?</h1>
+    <p class="soft small" style="margin-bottom: 24px;">Just the next one. Not the whole staircase.</p>
+
+    <div class="field">
+      <label for="stepTitle">Title</label>
+      <input type="text" id="stepTitle" placeholder="Validate the Business" />
+    </div>
+    <div class="field">
+      <label for="stepObjective">Objective</label>
+      <textarea id="stepObjective" placeholder="Get evidence that at least one business has real demand."></textarea>
+    </div>
+    <div class="field">
+      <label for="stepWhy">Why</label>
+      <textarea id="stepWhy" placeholder="Before investing more time and resources, I need to know which business actually shows a market signal."></textarea>
+    </div>
+    <div class="field">
+      <label for="stepHypothesis">Hypothesis (optional)</label>
+      <textarea id="stepHypothesis" placeholder="What do you currently believe to be true?"></textarea>
+    </div>
+    <div class="field">
+      <label>Actions</label>
+      <div class="field-list" id="actionsList"></div>
+      <button class="field-list-add" id="addActionBtn" type="button">+ Add action</button>
+    </div>
+    <div class="field">
+      <label>Success criteria</label>
+      <div class="field-list" id="criteriaList"></div>
+      <button class="field-list-add" id="addCriteriaBtn" type="button">+ Add success criterion</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn--quiet" id="toState2Btn">Back</button>
+      <button class="btn btn--primary" id="finishBtn">Start walking</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/onboarding.js"></script>
+</body>
+</html>

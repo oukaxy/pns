@@ -1,0 +1,19 @@
+{
+  "name": "Personal Navigation System",
+  "short_name": "Navigation",
+  "description": "You don't need to know the whole path. You only need to know the next step.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDEAE3",
+  "theme_color": "#EDEAE3",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
