@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Personal Navigation System — design tokens
+   Quiet, contemplative, personal. Not a productivity dashboard.
+   ========================================================================== */
+
+:root {
+  /* paper */
+  --bg: #EDEAE3;
+  --bg-raised: #F5F3EE;
+  --line: #D9D3C6;
+
+  /* ink */
+  --ink: #1C1B19;
+  --ink-soft: #57534A;
+  --muted: #948C7E;
+
+  /* the path — used for taken steps, checkmarks, progress */
+  --path: #4B5D46;
+  --path-dim: #B7BDA9;
+
+  /* single accent — used sparingly, for the one primary action */
+  --signal: #A9752E;
+  --signal-ink: #FBF6EC;
+
+  /* quiet negative — pausing/abandoning is information, not alarm */
+  --caution: #9B4A3F;
+
+  --radius: 3px;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --shadow: none;
+}
+
+[data-theme="dark"] {
+  --bg: #17181B;
+  --bg-raised: #1F2023;
+  --line: #34353A;
+  --ink: #E9E6DF;
+  --ink-soft: #B3AFA5;
+  --muted: #7C786F;
+  --path: #8FA687;
+  --path-dim: #454940;
+  --signal: #CB9A56;
+  --signal-ink: #17181B;
+  --caution: #C17A6E;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* ------------------------------------------------------------------------
+   Layout shell
+   ------------------------------------------------------------------------ */
+
+.shell {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 20px 96px;
+  min-height: 100dvh;
+  position: relative;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 0 22px;
+}
+
+.topbar__star {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.topbar__star strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.topbar__links {
+  display: flex;
+  gap: 16px;
+}
+
+.topbar__links a {
+  font-size: 13px;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.topbar__links a:hover,
+.topbar__links a.is-active {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.back:hover { color: var(--ink); }
+
+/* ------------------------------------------------------------------------
+   Section labels — sentence case with tracking, not shouty caps
+   ------------------------------------------------------------------------ */
+
+.label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* ------------------------------------------------------------------------
+   Cards — flat, hairline border, no shadow-kit sameness
+   ------------------------------------------------------------------------ */
+
+.card {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.card + .card { margin-top: 14px; }
+
+.stack { display: flex; flex-direction: column; gap: 14px; }
+
+/* ------------------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  padding: 12px 18px;
+  font-size: 14px;
+  width: 100%;
+  transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover { background: var(--ink); color: var(--bg); }
+
+.btn--primary {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+}
+
+.btn--primary:hover { opacity: 0.88; background: var(--signal); color: var(--signal-ink); }
+
+.btn--quiet {
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+.btn--quiet:hover { background: var(--bg-raised); color: var(--ink); border-color: var(--ink-soft); }
+
+.btn--caution {
+  border-color: var(--caution);
+  color: var(--caution);
+}
+
+.btn--caution:hover { background: var(--caution); color: var(--bg-raised); }
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover { background: transparent; color: var(--ink); }
+
+.btn-row { display: flex; gap: 10px; }
+.btn-row .btn { width: auto; flex: 1; }
+
+/* ------------------------------------------------------------------------
+   Forms
+   ------------------------------------------------------------------------ */
+
+.field { margin-bottom: 16px; }
+
+.field label {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.field .hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 11px 12px;
+  color: var(--ink);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--ink-soft);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.5;
+  font-family: var(--sans);
+}
+
+.field-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-list input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+}
+
+.field-list-add {
+  font-size: 13px;
+  color: var(--muted);
+  align-self: flex-start;
+  padding: 4px 0;
+}
+
+.field-list-add:hover { color: var(--ink); }
+
+/* ------------------------------------------------------------------------
+   Checklist
+   ------------------------------------------------------------------------ */
+
+.checklist { display: flex; flex-direction: column; gap: 10px; }
+
+.checkitem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.checkitem__box {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ink-soft);
+  border-radius: 2px;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.checkitem.is-done .checkitem__box {
+  background: var(--path);
+  border-color: var(--path);
+}
+
+.checkitem__box svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.checkitem.is-done .checkitem__box svg { opacity: 1; }
+
+.checkitem__label {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+  transition: color 0.15s ease;
+}
+
+.checkitem.is-done .checkitem__label {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+
+/* ------------------------------------------------------------------------
+   Progress bar
+   ------------------------------------------------------------------------ */
+
+.progress {
+  height: 5px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  background: var(--path);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* ------------------------------------------------------------------------
+   Decision pills (review screen)
+   ------------------------------------------------------------------------ */
+
+.decisions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.decision-pill {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 10px;
+  text-align: left;
+  background: var(--bg);
+}
+
+.decision-pill__title {
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.decision-pill__sub {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.decision-pill.is-selected {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.decision-pill.is-selected .decision-pill__title { color: var(--bg); }
+.decision-pill.is-selected .decision-pill__sub { color: var(--bg-raised); opacity: 0.7; }
+
+/* ------------------------------------------------------------------------
+   Empty state
+   ------------------------------------------------------------------------ */
+
+.empty {
+  padding: 40px 4px;
+  text-align: left;
+}
+
+.empty h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.empty p {
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+  max-width: 40ch;
+}
+
+/* ------------------------------------------------------------------------
+   Misc text utilities
+   ------------------------------------------------------------------------ */
+
+.muted { color: var(--muted); }
+.soft { color: var(--ink-soft); }
+.small { font-size: 13px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 24px 0;
+}
+
+/* ------------------------------------------------------------------------
+   Ladder
+   ------------------------------------------------------------------------ */
+
+.ladder-wrap {
+  width: 100%;
+  margin: 4px 0 8px;
+}
+
+.ladder-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes ladderPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.ladder-pulse {
+  animation: ladderPulse 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* toast for quiet confirmations */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 12px);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 40;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
